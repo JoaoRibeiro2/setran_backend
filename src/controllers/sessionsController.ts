@@ -47,7 +47,7 @@ class SessionControler{
 
         return response.json({
             token,
-            ...userWithoutPassword
+            user: {...userWithoutPassword}
         })
     }
 }
