@@ -85,6 +85,31 @@ class ItemsController{
         return response.json(cars)
     }
 
+    async indexItemCar(request: Request, response: Response){
+
+        const paramsSchema = z.object({
+            plate: z.string().min(7)
+        })
+
+        const {plate} = paramsSchema.parse(request.params)
+
+        const car = await prisma.cars.findFirst({
+            where: {
+                plate: plate
+            }
+        })
+
+        const items = await prisma.carItems.findMany({
+            where: {
+                carId: car.id
+            }
+        })
+
+        return response.json({
+            items
+        })
+    }
+
 
 }
 

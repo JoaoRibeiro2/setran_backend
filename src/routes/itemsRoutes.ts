@@ -9,4 +9,5 @@ const itemsConstat = new ItemsController()
 itemsRoutes.post("/", itemsConstat.create)
 itemsRoutes.get("/", itemsConstat.index)
 itemsRoutes.post("/:plate", itemsConstat.createItemCars)
+itemsRoutes.get("/:plate", itemsConstat.indexItemCar)
 export {itemsRoutes}
