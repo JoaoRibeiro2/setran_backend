@@ -21,6 +21,7 @@ const tripsStatusControllerInstance = new TripStatusController()
 const tripPhotosControllerInstance = new TripPhotosController()
 
 tripsRoutes.get("/", tripsControllerInstance.index)
+tripsRoutes.get("/active", tripsControllerInstance.active)
 tripsRoutes.post("/", tripsControllerInstance.create)
 tripsRoutes.post("/:id/photos", ensureTripExists, uploadTripPhotos, tripPhotosControllerInstance.create)
 tripsRoutes.get("/:id/photos", tripPhotosControllerInstance.index)

@@ -60,6 +60,25 @@ class tripsController{
         })
     }
 
+    async active(request: Request, response: Response) {
+        const trip = await prisma.trip.findFirst({
+            where: {
+                userRegister: request.user.id,
+                status: "IN_PROGRESS",
+            },
+            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+            select: {
+                id: true,
+                kmInitial: true,
+                car: {
+                    select: { plate: true, model: true, kmCurrent: true },
+                },
+            },
+        })
+
+        return response.json({ trip })
+    }
+
     async update(request: Request, response: Response){
         const paramsSchema = z.object({
             id: z.string().uuid(),

@@ -47,11 +47,19 @@ class ItemsController{
             
         })
 
+        if (!car) {
+            throw new AppError("Veículo não encontrado", 404)
+        }
+
         const item = await prisma.item.findFirst({
             where: {
             name: name
             }
         })
+
+        if (!item) {
+            throw new AppError("Item não encontrado", 404)
+        }
 
         const itemCar = await prisma.carItems.create({
             data: {
